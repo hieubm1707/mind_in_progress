@@ -1,0 +1,70 @@
+{
+  "updatedAt": "2026-12-09",
+  "videos": [
+    {
+      "id": "Cs3ZAvQ3ER8",
+      "title": "10 Tiny Habits to Feel Happier Without Overhauling Your Life",
+      "description": "You don't need a 5 AM alarm, an ice bath, or a total life overhaul to feel a little better inside an ordinary Tuesday.",
+      "published": "2026-12-04",
+      "duration": 723
+    },
+    {
+      "id": "35NUxNQgyq0",
+      "title": "Why Your Brain Chases Things You Don't Even Enjoy",
+      "description": "Ever catch your hand reaching for your phone in thirty quiet seconds—even when you aren't really enjoying it?",
+      "published": "2026-12-01",
+      "duration": 865
+    }
+  ],
+  "shorts": [
+    {
+      "id": "D1Csry1r7bo",
+      "title": "Why You Overthink Simple Decisions",
+      "description": "Why can choosing what to eat feel so difficult? When simple options pile up, your brain stops picking a meal and starts trying to avoid regret.",
+      "published": "2026-12-08",
+      "duration": 38
+    },
+    {
+      "id": "CqrCFwXVP14",
+      "title": "Why Silence Makes Some People Uncomfortable",
+      "description": "Do you ever feel the urge to fill every quiet pause in a conversation?",
+      "published": "2026-12-07",
+      "duration": 40
+    },
+    {
+      "id": "1HcbaAs8IDc",
+      "title": "Your Brain Is Not Always Telling the Truth",
+      "description": "Not every thought you have is a fact. Most of us treat our inner voice like a reliable narrator, assuming that if a thought feels loud, it must be true.",
+      "published": "2026-12-06",
+      "duration": 41
+    },
+    {
+      "id": "NLq1RK_xnfE",
+      "title": "The 2-Minute Rule That Beats Procrastination",
+      "description": "Don't wait for motivation. Just start for two minutes.",
+      "published": "2026-12-05",
+      "duration": 35
+    },
+    {
+      "id": "AKQkjD-tlzo",
+      "title": "Breaking Promises to Yourself Isn't Laziness",
+      "description": "Making huge plans at night feels great, yet morning friction turns those promises into quiet self-doubt.",
+      "published": "2026-12-04",
+      "duration": 46
+    },
+    {
+      "id": "g-_fcDWjFnM",
+      "title": "Why Your Brain Replays Embarrassing Moments at Midnight",
+      "description": "Ever lie awake at midnight replaying something embarrassing from five years ago?",
+      "published": "2026-12-03",
+      "duration": 41
+    },
+    {
+      "id": "PduDweNsu4Y",
+      "title": "How to Make Your Brain Stop Chasing Instant Happiness?",
+      "description": "",
+      "published": "2026-11-29",
+      "duration": 40
+    }
+  ]
+}

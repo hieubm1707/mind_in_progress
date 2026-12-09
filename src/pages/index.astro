@@ -1,0 +1,384 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import {
+  site,
+  videos,
+  shorts,
+  topics,
+  thumb,
+  watchUrl,
+  shortUrl,
+  fmtDuration,
+  fmtDate,
+} from "../data/site";
+
+const [featured, ...moreVideos] = videos;
+const nav = [
+  { href: "#videos", label: "Videos" },
+  { href: "#shorts", label: "Shorts" },
+  { href: "#topics", label: "Topics" },
+  { href: "#follow", label: "Follow" },
+];
+---
+
+<Layout>
+  <!-- ───────── Header ───────── -->
+  <header
+    id="site-header"
+    class="fixed inset-x-0 top-0 z-50 transition-all duration-300 data-[scrolled]:border-b data-[scrolled]:border-ink/8 data-[scrolled]:bg-cream/85 data-[scrolled]:backdrop-blur-md"
+  >
+    <div class="container-page flex h-16 items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5" aria-label={`${site.name} — home`}>
+        <img src="/avatar.jpg" alt="" width="36" height="36" class="size-9 rounded-full ring-1 ring-ink/10" />
+        <span class="font-serif text-lg font-semibold tracking-tight">{site.name}</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-muted md:flex" aria-label="Main">
+        {nav.map((n) => <a href={n.href} class="transition hover:text-ink">{n.label}</a>)}
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={site.facebook} target="_blank" rel="noopener" class="hidden size-10 items-center justify-center rounded-full text-fb transition hover:bg-fb/10 sm:inline-flex" aria-label="Facebook page">
+          <Icon name="facebook" class="size-5" />
+        </a>
+        <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="btn-yt hidden px-4 py-2 sm:inline-flex">
+          <Icon name="youtube" class="size-4" /> Subscribe
+        </a>
+        <button id="menu-toggle" class="inline-flex size-10 items-center justify-center rounded-full hover:bg-ink/5 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <Icon name="menu" class="size-6" />
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" hidden class="border-t border-ink/8 bg-cream/95 backdrop-blur-md md:hidden">
+      <nav class="container-page flex flex-col py-3" aria-label="Mobile">
+        {nav.map((n) => <a href={n.href} class="py-3 text-base font-medium">{n.label}</a>)}
+        <div class="flex gap-3 py-3">
+          <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="btn-yt flex-1"><Icon name="youtube" class="size-4" /> YouTube</a>
+          <a href={site.facebook} target="_blank" rel="noopener" class="btn-fb flex-1"><Icon name="facebook" class="size-4" /> Facebook</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ───────── Hero ───────── -->
+    <section class="grain relative overflow-hidden pt-28 pb-20 sm:pt-36 md:pb-28">
+      <!-- winding path decoration -->
+      <svg class="pointer-events-none absolute -bottom-10 left-0 h-[420px] w-full text-sand" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 380C240 380 300 250 560 260s360 120 560 40 260-200 360-220" stroke="currentColor" stroke-width="56" stroke-linecap="round" />
+        <path d="M-20 380C240 380 300 250 560 260s360 120 560 40 260-200 360-220" stroke="#fcf9f3" stroke-width="2" stroke-dasharray="2 18" stroke-linecap="round" />
+      </svg>
+
+      <div class="container-page relative grid items-center gap-14 md:grid-cols-[1.15fr_1fr]">
+        <div>
+          <p class="eyebrow" data-reveal>Psychology · Habits · Mindset</p>
+          <h1 class="mt-5 font-serif text-5xl leading-[1.05] font-medium tracking-tight sm:text-6xl lg:text-7xl" data-reveal style="--d:80ms">
+            Build a better mind,{" "}
+            <span class="relative whitespace-nowrap italic text-slate">
+              one step
+              <svg class="absolute -bottom-2 left-0 w-full text-sun" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg>
+            </span>{" "}
+            at a time.
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted" data-reveal style="--d:160ms">
+            <strong class="font-semibold text-ink">{site.name}</strong> explores the science and psychology behind
+            self-improvement — from beating procrastination and breaking bad habits to mastering your emotions and
+            building real focus.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--d:240ms">
+            <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="btn-yt px-7 py-3.5 text-base">
+              <Icon name="youtube" class="size-5" /> Subscribe on YouTube
+            </a>
+            <a href={site.facebook} target="_blank" rel="noopener" class="btn-fb px-7 py-3.5 text-base">
+              <Icon name="facebook" class="size-5" /> Follow on Facebook
+            </a>
+          </div>
+          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal style="--d:320ms">
+            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-sage"></span>Deep-dive videos</li>
+            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-sun"></span>Bite-sized shorts</li>
+            <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-slate"></span>Science, not hype</li>
+          </ul>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md" data-reveal style="--d:200ms">
+          <div class="animate-pulse-soft absolute inset-6 rounded-full bg-sun/40 blur-3xl"></div>
+          <div class="animate-float relative aspect-square overflow-hidden rounded-full border-[10px] border-paper shadow-2xl shadow-slate/25">
+            <img src="/avatar.jpg" alt="Mind in Progress logo: a head silhouette with a winding path, a tree and a rising sun" width="900" height="900" class="size-full object-cover" fetchpriority="high" />
+          </div>
+          <div class="card absolute -bottom-4 -left-2 flex items-center gap-3 px-4 py-3 sm:-left-8">
+            <span class="flex size-10 items-center justify-center rounded-full bg-sage/15 text-sage"><Icon name="sprout" /></span>
+            <div class="text-sm leading-tight">
+              <p class="font-semibold">Progress,</p>
+              <p class="text-muted">not perfection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Latest videos ───────── -->
+    <section id="videos" class="py-20 md:py-28">
+      <div class="container-page">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p class="eyebrow">Latest on YouTube</p>
+            <h2 class="h2 mt-3">Watch, reflect, <em class="text-slate">grow.</em></h2>
+          </div>
+          <a href={`${site.youtube}/videos`} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 text-sm font-semibold text-slate">
+            All videos <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-12">
+          {
+            featured && (
+              <article class="card overflow-hidden lg:col-span-8" data-reveal>
+                <div class="relative aspect-video bg-ink">
+                  <button type="button" data-yt={featured.id} aria-label={`Play: ${featured.title}`} class="group absolute inset-0 size-full cursor-pointer">
+                    <img src={thumb(featured.id)} alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.02] group-hover:opacity-90" />
+                    <span class="absolute inset-0 flex items-center justify-center">
+                      <span class="flex size-20 items-center justify-center rounded-full bg-paper/95 text-yt shadow-xl transition group-hover:scale-110">
+                        <Icon name="play" class="ml-1 size-8" />
+                      </span>
+                    </span>
+                    <span class="absolute right-4 bottom-4 rounded-md bg-ink/80 px-2 py-1 text-xs font-semibold text-white">{fmtDuration(featured.duration)}</span>
+                  </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                  <p class="flex items-center gap-2 text-xs font-medium tracking-wide text-muted uppercase">
+                    <span class="rounded-full bg-sun/30 px-2.5 py-0.5 text-[11px] font-bold text-ink">New</span>
+                    {fmtDate(featured.published)}
+                  </p>
+                  <h3 class="mt-3 font-serif text-2xl leading-snug font-medium sm:text-3xl">{featured.title}</h3>
+                  <p class="mt-3 leading-relaxed text-muted">{featured.description}</p>
+                </div>
+              </article>
+            )
+          }
+
+          <div class="flex flex-col gap-6 lg:col-span-4">
+            {
+              moreVideos.slice(0, 2).map((v, i) => (
+                <a href={watchUrl(v.id)} target="_blank" rel="noopener" class="card group block overflow-hidden" data-reveal style={`--d:${(i + 1) * 100}ms`}>
+                  <div class="relative aspect-video overflow-hidden bg-ink">
+                    <img src={thumb(v.id)} alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span class="absolute right-3 bottom-3 rounded-md bg-ink/80 px-2 py-0.5 text-xs font-semibold text-white">{fmtDuration(v.duration)}</span>
+                  </div>
+                  <div class="p-5">
+                    <p class="text-xs text-muted">{fmtDate(v.published)}</p>
+                    <h3 class="mt-1.5 font-serif text-lg leading-snug font-medium group-hover:text-slate">{v.title}</h3>
+                  </div>
+                </a>
+              ))
+            }
+            <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-slate p-6 text-paper" data-reveal style="--d:300ms">
+              <div class="absolute -top-10 -right-10 size-40 rounded-full bg-sun/30 blur-2xl"></div>
+              <Icon name="bell" class="relative size-7 text-sun" />
+              <div class="relative mt-8">
+                <p class="font-serif text-2xl leading-snug">New episodes land regularly.</p>
+                <p class="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-sun">
+                  Subscribe & turn on the bell <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Shorts ───────── -->
+    <section id="shorts" class="bg-paper py-20 md:py-28">
+      <div class="container-page">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p class="eyebrow">Shorts</p>
+            <h2 class="h2 mt-3">Under a minute. <em class="text-slate">Worth a lifetime.</em></h2>
+            <p class="mt-4 max-w-xl text-muted">Quick, gentle insights into why your brain does what it does — perfect for a mindful pause.</p>
+          </div>
+          <a href={`${site.youtube}/shorts`} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 text-sm font-semibold text-slate">
+            All shorts <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+
+      <div class="shorts-rail no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
+        {
+          shorts.map((s, i) => (
+            <a href={shortUrl(s.id)} target="_blank" rel="noopener" class="group relative aspect-[9/16] w-56 shrink-0 snap-start overflow-hidden rounded-3xl bg-ink shadow-lg shadow-ink/10 sm:w-60" data-reveal style={`--d:${Math.min(i, 5) * 70}ms`}>
+              <img src={thumb(s.id, "oar2")} alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+              <span class="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-paper/90 text-yt opacity-0 transition group-hover:opacity-100">
+                <Icon name="play" class="ml-0.5 size-4" />
+              </span>
+              <div class="absolute inset-x-0 bottom-0 p-4">
+                <p class="text-[11px] font-semibold tracking-wider text-sun uppercase">{fmtDuration(s.duration)} · Short</p>
+                <h3 class="mt-1 text-sm leading-snug font-semibold text-white">{s.title}</h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ───────── Topics ───────── -->
+    <section id="topics" class="py-20 md:py-28">
+      <div class="container-page">
+        <div class="max-w-2xl" data-reveal>
+          <p class="eyebrow">What we explore</p>
+          <h2 class="h2 mt-3">Understand your mind. <em class="text-slate">Change your everyday.</em></h2>
+          <p class="mt-4 text-lg text-muted">
+            Practical, research-informed ideas you can actually use — no 5 AM alarms or ice baths required.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            topics.map((t, i) => (
+              <div class="card group p-6 transition duration-300 hover:-translate-y-1" data-reveal style={`--d:${(i % 4) * 80}ms`}>
+                <span class:list={[
+                  "flex size-12 items-center justify-center rounded-2xl transition group-hover:scale-110",
+                  ["bg-sage/15 text-sage", "bg-slate/12 text-slate", "bg-sun/25 text-[#a77a1d]"][i % 3],
+                ]}>
+                  <Icon name={t.icon} class="size-6" />
+                </span>
+                <h3 class="mt-5 font-serif text-xl leading-snug font-medium">{t.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{t.text}</p>
+              </div>
+            ))
+          }
+          <a href={site.facebook} target="_blank" rel="noopener" class="group flex flex-col justify-between rounded-3xl border-2 border-dashed border-sage/40 p-6 transition hover:border-sage hover:bg-sage/5" data-reveal style="--d:240ms">
+            <Icon name="chat" class="size-7 text-sage" />
+            <div class="mt-6">
+              <p class="font-serif text-xl leading-snug font-medium">Got a topic in mind?</p>
+              <p class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-sage">
+                Suggest it on Facebook <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Manifesto ───────── -->
+    <section class="relative overflow-hidden bg-slate py-24 text-paper md:py-32">
+      <svg class="pointer-events-none absolute inset-0 size-full opacity-15" viewBox="0 0 1440 500" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 420C300 420 360 120 720 160s420 220 760 60" stroke="#ecbc62" stroke-width="2" stroke-dasharray="4 14" />
+        <path d="M-40 470C320 470 420 220 760 250s400 160 720 20" stroke="#a8bf88" stroke-width="2" stroke-dasharray="4 14" />
+      </svg>
+      <div class="absolute -top-24 right-[10%] size-72 rounded-full bg-sun/25 blur-3xl"></div>
+      <div class="container-page relative text-center" data-reveal>
+        <p class="font-serif text-7xl leading-none text-sun">&ldquo;</p>
+        <blockquote class="mx-auto max-w-4xl font-serif text-3xl leading-tight font-light sm:text-4xl md:text-5xl">
+          You don't need to be perfect.{" "}<br class="hidden sm:block" />
+          You just need to <em class="font-medium text-sun">keep moving forward.</em>
+        </blockquote>
+        <p class="mt-8 text-sm font-semibold tracking-[0.25em] text-paper/70 uppercase">— {site.name}</p>
+      </div>
+    </section>
+
+    <!-- ───────── Follow (two channels) ───────── -->
+    <section id="follow" class="py-20 md:py-28">
+      <div class="container-page">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <p class="eyebrow">Join the journey</p>
+          <h2 class="h2 mt-3">Two places, <em class="text-slate">one path forward.</em></h2>
+          <p class="mt-4 text-lg text-muted">Pick your favorite way to keep growing with us — or better yet, both.</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          <article class="card relative flex flex-col overflow-hidden p-8 sm:p-10" data-reveal>
+            <div class="absolute -top-16 -right-16 size-48 rounded-full bg-yt/8"></div>
+            <span class="relative flex size-14 items-center justify-center rounded-2xl bg-yt text-white shadow-lg shadow-yt/25">
+              <Icon name="youtube" class="size-7" />
+            </span>
+            <h3 class="relative mt-6 font-serif text-3xl font-medium">YouTube</h3>
+            <p class="mt-1 text-sm font-medium text-muted">@MindInProgress2523</p>
+            <p class="mt-5 leading-relaxed text-muted">
+              Calm, story-driven deep dives into the psychology of habits, focus and emotions — plus quick shorts for
+              a mindful moment.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex gap-3"><Icon name="play" class="mt-0.5 size-4 shrink-0 text-yt" />Long-form explainers you can actually apply</li>
+              <li class="flex gap-3"><Icon name="play" class="mt-0.5 size-4 shrink-0 text-yt" />Under-a-minute shorts for a mindful reset</li>
+              <li class="flex gap-3"><Icon name="play" class="mt-0.5 size-4 shrink-0 text-yt" />Grounded in science, never in hype</li>
+            </ul>
+            <div class="mt-auto pt-8">
+              <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="btn-yt w-full py-3.5 text-base sm:w-auto">
+                Subscribe on YouTube <Icon name="arrow-up-right" class="size-4" />
+              </a>
+            </div>
+          </article>
+
+          <article class="card relative flex flex-col overflow-hidden p-8 sm:p-10" data-reveal style="--d:120ms">
+            <div class="absolute -top-16 -right-16 size-48 rounded-full bg-fb/8"></div>
+            <span class="relative flex size-14 items-center justify-center rounded-2xl bg-fb text-white shadow-lg shadow-fb/25">
+              <Icon name="facebook" class="size-7" />
+            </span>
+            <h3 class="relative mt-6 font-serif text-3xl font-medium">Facebook</h3>
+            <p class="mt-1 text-sm font-medium text-muted">fb.com/mindinprogress2523</p>
+            <p class="mt-5 leading-relaxed text-muted">
+              Your journey to becoming a better version of yourself — in your feed. Catch every new upload, share your
+              progress and join the conversation.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex gap-3"><Icon name="bell" class="mt-0.5 size-4 shrink-0 text-fb" />Never miss a new video or short</li>
+              <li class="flex gap-3"><Icon name="chat" class="mt-0.5 size-4 shrink-0 text-fb" />Discuss ideas and suggest future topics</li>
+              <li class="flex gap-3"><Icon name="heart" class="mt-0.5 size-4 shrink-0 text-fb" />Gentle reminders to keep moving forward</li>
+            </ul>
+            <div class="mt-auto pt-8">
+              <a href={site.facebook} target="_blank" rel="noopener" class="btn-fb w-full py-3.5 text-base sm:w-auto">
+                Follow on Facebook <Icon name="arrow-up-right" class="size-4" />
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Final CTA ───────── -->
+    <section class="pb-20 md:pb-28">
+      <div class="container-page">
+        <div class="grain relative overflow-hidden rounded-[2.5rem] bg-sand/70 px-6 py-16 text-center sm:px-12 md:py-20" data-reveal>
+          <div class="animate-spin-slow absolute -top-28 left-1/2 size-56 -translate-x-1/2 text-sun" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="size-full">
+              {Array.from({ length: 12 }, (_, i) => {
+                const a = (i * Math.PI) / 6;
+                return <line x1={50 + Math.cos(a) * 34} y1={50 + Math.sin(a) * 34} x2={50 + Math.cos(a) * 46} y2={50 + Math.sin(a) * 46} />;
+              })}
+            </svg>
+          </div>
+          <div class="relative">
+            <img src="/avatar.jpg" alt="" width="88" height="88" loading="lazy" class="mx-auto size-22 rounded-full border-4 border-paper shadow-lg" />
+            <h2 class="h2 mx-auto mt-6 max-w-2xl">Start building a better mind — <em class="text-slate">today.</em></h2>
+            <p class="mx-auto mt-4 max-w-lg text-muted">One small step is enough. Hit subscribe, follow along, and let's make progress together.</p>
+            <div class="mt-9 flex flex-wrap justify-center gap-3">
+              <a href={site.youtubeSubscribe} target="_blank" rel="noopener" class="btn-yt px-7 py-3.5 text-base">
+                <Icon name="youtube" class="size-5" /> Subscribe on YouTube
+              </a>
+              <a href={site.facebook} target="_blank" rel="noopener" class="btn-fb px-7 py-3.5 text-base">
+                <Icon name="facebook" class="size-5" /> Follow on Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────── Footer ───────── -->
+  <footer class="border-t border-ink/8">
+    <div class="container-page flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+      <div class="flex items-center gap-3">
+        <img src="/avatar.jpg" alt="" width="40" height="40" loading="lazy" class="size-10 rounded-full" />
+        <div>
+          <p class="font-serif font-semibold">{site.name}</p>
+          <p class="text-sm text-muted">{site.tagline}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href={site.youtube} target="_blank" rel="noopener" aria-label="YouTube channel" class="flex size-10 items-center justify-center rounded-full text-muted transition hover:bg-yt/10 hover:text-yt"><Icon name="youtube" /></a>
+        <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook page" class="flex size-10 items-center justify-center rounded-full text-muted transition hover:bg-fb/10 hover:text-fb"><Icon name="facebook" /></a>
+      </div>
+      <p class="text-sm text-muted">© {new Date().getFullYear()} {site.name}</p>
+    </div>
+  </footer>
+</Layout>
